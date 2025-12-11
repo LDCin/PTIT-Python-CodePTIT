@@ -1,0 +1,37 @@
+class Matrix:
+    def __init__(self, n, m, a):
+        self.n = n
+        self.m = m
+        self.a = a
+
+    def prod_matrix(self, other):
+        res = [[0] * other.m for _ in range(self.n)]
+        for i in range(self.n):
+            for j in range(other.m):
+                for k in range(self.m):
+                    res[i][j] += self.a[i][k] * other.a[k][j]
+        return Matrix(self.n, self.n, res)
+
+t = int(input())
+
+while t > 0:
+    n, m = map(int, input().split())
+
+    a = [[0] * m for _ in range(n)]
+    b = [[0] * n for _ in range(m)]
+    for i in range(n):
+        a[i] = list(map(int, input().split()))
+    for i in range(m):
+        for j in range(n):
+            b[i][j] = a[j][i]
+    m1 = Matrix(n, m, a)
+    m2 = Matrix(m, n, b)
+
+    ans = m1.prod_matrix(m2)
+
+    for i in range(n):
+        for j in range(n):
+            print(ans.a[i][j], end = ' ')
+        print()
+
+    t -= 1
